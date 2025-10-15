@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
+import 'network/result_api.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // مهم قبل أي كود async في main
+  final result = ResultArtical();
+final res=await result.getallartical(period: 1);
+print(res);
   runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      // home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    return const MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Text('Check console for API output'),
+        ),
+      ),
     );
   }
 }
-

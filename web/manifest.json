@@ -1,6 +1,6 @@
 {
-    "name": "ny_times_project",
-    "short_name": "ny_times_project",
+    "name": "news_project",
+    "short_name": "news_project",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
