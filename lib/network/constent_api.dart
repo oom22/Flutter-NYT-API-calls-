@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
+
 class ConsteneApi {
-  String baseURL="https://api.nytimes.com/svc/mostpopular/v2";
-  Dio dio=Dio();
+  String baseURL = "https://api.nytimes.com/svc/mostpopular/v2";
+  Dio dio = Dio();
   String endpointsMostEmailed = "/emailed/";
   String endpointsMostShared = "/shared/";
   String endpointsMostSharedType = "/shared/{period}/{share_type}.json";
@@ -10,5 +11,4 @@ class ConsteneApi {
 
   //Api Key:
   // String apiKey='WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9';
-
 }
