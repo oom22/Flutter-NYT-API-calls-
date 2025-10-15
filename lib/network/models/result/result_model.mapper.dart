@@ -28,8 +28,8 @@ class ResultModelMapper extends ClassMapperBase<ResultModel> {
     _$column,
     opt: true,
   );
-  static String? _$id(ResultModel v) => v.id;
-  static const Field<ResultModel, String> _f$id = Field('id', _$id, opt: true);
+  static String _$id(ResultModel v) => v.id;
+  static const Field<ResultModel, String> _f$id = Field('id', _$id);
   static String? _$url(ResultModel v) => v.url;
   static const Field<ResultModel, String> _f$url = Field(
     'url',
@@ -243,7 +243,7 @@ class _ResultModelCopyWithImpl<$R, $Out>
   @override
   $R call({
     Object? column = $none,
-    Object? id = $none,
+    String? id,
     Object? url = $none,
     Object? source = $none,
     Object? publishedDate = $none,
@@ -258,7 +258,7 @@ class _ResultModelCopyWithImpl<$R, $Out>
   }) => $apply(
     FieldCopyWithData({
       if (column != $none) #column: column,
-      if (id != $none) #id: id,
+      if (id != null) #id: id,
       if (url != $none) #url: url,
       if (source != $none) #source: source,
       if (publishedDate != $none) #publishedDate: publishedDate,
