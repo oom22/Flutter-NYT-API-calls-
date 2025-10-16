@@ -3,7 +3,7 @@ import 'network/result_api.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // مهم قبل أي كود async في main
-  final result = ResultArtical();
+  final result = MostViewdResultArtical();
   final res = await result.getallartical(period: 1);
   print(res);
   runApp(const MyApp());

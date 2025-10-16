@@ -14,7 +14,7 @@ class ResultModelMapper extends ClassMapperBase<ResultModel> {
   static ResultModelMapper ensureInitialized() {
     if (_instance == null) {
       MapperContainer.globals.use(_instance = ResultModelMapper._());
-      MediaModelMapper.ensureInitialized();
+      ArticleModelMapper.ensureInitialized();
     }
     return _instance!;
   }
@@ -22,114 +22,39 @@ class ResultModelMapper extends ClassMapperBase<ResultModel> {
   @override
   final String id = 'ResultModel';
 
-  static String? _$column(ResultModel v) => v.column;
-  static const Field<ResultModel, String> _f$column = Field(
-    'column',
-    _$column,
-    opt: true,
+  static String _$status(ResultModel v) => v.status;
+  static const Field<ResultModel, String> _f$status = Field('status', _$status);
+  static String _$copyright(ResultModel v) => v.copyright;
+  static const Field<ResultModel, String> _f$copyright = Field(
+    'copyright',
+    _$copyright,
   );
-  static String _$id(ResultModel v) => v.id;
-  static const Field<ResultModel, String> _f$id = Field('id', _$id);
-  static String? _$url(ResultModel v) => v.url;
-  static const Field<ResultModel, String> _f$url = Field(
-    'url',
-    _$url,
-    opt: true,
+  static int _$numResults(ResultModel v) => v.numResults;
+  static const Field<ResultModel, int> _f$numResults = Field(
+    'numResults',
+    _$numResults,
+    key: r'num_results',
   );
-  static String? _$source(ResultModel v) => v.source;
-  static const Field<ResultModel, String> _f$source = Field(
-    'source',
-    _$source,
-    opt: true,
-  );
-  static String? _$publishedDate(ResultModel v) => v.publishedDate;
-  static const Field<ResultModel, String> _f$publishedDate = Field(
-    'publishedDate',
-    _$publishedDate,
-    key: r'published_date',
-    opt: true,
-  );
-  static String? _$section(ResultModel v) => v.section;
-  static const Field<ResultModel, String> _f$section = Field(
-    'section',
-    _$section,
-    opt: true,
-  );
-  static String? _$subsection(ResultModel v) => v.subsection;
-  static const Field<ResultModel, String> _f$subsection = Field(
-    'subsection',
-    _$subsection,
-    opt: true,
-  );
-  static String? _$byline(ResultModel v) => v.byline;
-  static const Field<ResultModel, String> _f$byline = Field(
-    'byline',
-    _$byline,
-    opt: true,
-  );
-  static String? _$type(ResultModel v) => v.type;
-  static const Field<ResultModel, String> _f$type = Field(
-    'type',
-    _$type,
-    opt: true,
-  );
-  static String? _$title(ResultModel v) => v.title;
-  static const Field<ResultModel, String> _f$title = Field(
-    'title',
-    _$title,
-    opt: true,
-  );
-  static String? _$abstract(ResultModel v) => v.abstract;
-  static const Field<ResultModel, String> _f$abstract = Field(
-    'abstract',
-    _$abstract,
-    opt: true,
-  );
-  static List<String>? _$desFacet(ResultModel v) => v.desFacet;
-  static const Field<ResultModel, List<String>> _f$desFacet = Field(
-    'desFacet',
-    _$desFacet,
-    opt: true,
-  );
-  static List<MediaModel>? _$media(ResultModel v) => v.media;
-  static const Field<ResultModel, List<MediaModel>> _f$media = Field(
-    'media',
-    _$media,
-    opt: true,
+  static List<ArticleModel> _$results(ResultModel v) => v.results;
+  static const Field<ResultModel, List<ArticleModel>> _f$results = Field(
+    'results',
+    _$results,
   );
 
   @override
   final MappableFields<ResultModel> fields = const {
-    #column: _f$column,
-    #id: _f$id,
-    #url: _f$url,
-    #source: _f$source,
-    #publishedDate: _f$publishedDate,
-    #section: _f$section,
-    #subsection: _f$subsection,
-    #byline: _f$byline,
-    #type: _f$type,
-    #title: _f$title,
-    #abstract: _f$abstract,
-    #desFacet: _f$desFacet,
-    #media: _f$media,
+    #status: _f$status,
+    #copyright: _f$copyright,
+    #numResults: _f$numResults,
+    #results: _f$results,
   };
 
   static ResultModel _instantiate(DecodingData data) {
     return ResultModel(
-      column: data.dec(_f$column),
-      id: data.dec(_f$id),
-      url: data.dec(_f$url),
-      source: data.dec(_f$source),
-      publishedDate: data.dec(_f$publishedDate),
-      section: data.dec(_f$section),
-      subsection: data.dec(_f$subsection),
-      byline: data.dec(_f$byline),
-      type: data.dec(_f$type),
-      title: data.dec(_f$title),
-      abstract: data.dec(_f$abstract),
-      desFacet: data.dec(_f$desFacet),
-      media: data.dec(_f$media),
+      status: data.dec(_f$status),
+      copyright: data.dec(_f$copyright),
+      numResults: data.dec(_f$numResults),
+      results: data.dec(_f$results),
     );
   }
 
@@ -193,23 +118,17 @@ extension ResultModelValueCopy<$R, $Out>
 
 abstract class ResultModelCopyWith<$R, $In extends ResultModel, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
-  ListCopyWith<$R, String, ObjectCopyWith<$R, String, String>>? get desFacet;
-  ListCopyWith<$R, MediaModel, MediaModelCopyWith<$R, MediaModel, MediaModel>>?
-  get media;
+  ListCopyWith<
+    $R,
+    ArticleModel,
+    ArticleModelCopyWith<$R, ArticleModel, ArticleModel>
+  >
+  get results;
   $R call({
-    String? column,
-    String? id,
-    String? url,
-    String? source,
-    String? publishedDate,
-    String? section,
-    String? subsection,
-    String? byline,
-    String? type,
-    String? title,
-    String? abstract,
-    List<String>? desFacet,
-    List<MediaModel>? media,
+    String? status,
+    String? copyright,
+    int? numResults,
+    List<ArticleModel>? results,
   });
   ResultModelCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
@@ -223,70 +142,36 @@ class _ResultModelCopyWithImpl<$R, $Out>
   late final ClassMapperBase<ResultModel> $mapper =
       ResultModelMapper.ensureInitialized();
   @override
-  ListCopyWith<$R, String, ObjectCopyWith<$R, String, String>>? get desFacet =>
-      $value.desFacet != null
-      ? ListCopyWith(
-          $value.desFacet!,
-          (v, t) => ObjectCopyWith(v, $identity, t),
-          (v) => call(desFacet: v),
-        )
-      : null;
-  @override
-  ListCopyWith<$R, MediaModel, MediaModelCopyWith<$R, MediaModel, MediaModel>>?
-  get media => $value.media != null
-      ? ListCopyWith(
-          $value.media!,
-          (v, t) => v.copyWith.$chain(t),
-          (v) => call(media: v),
-        )
-      : null;
+  ListCopyWith<
+    $R,
+    ArticleModel,
+    ArticleModelCopyWith<$R, ArticleModel, ArticleModel>
+  >
+  get results => ListCopyWith(
+    $value.results,
+    (v, t) => v.copyWith.$chain(t),
+    (v) => call(results: v),
+  );
   @override
   $R call({
-    Object? column = $none,
-    String? id,
-    Object? url = $none,
-    Object? source = $none,
-    Object? publishedDate = $none,
-    Object? section = $none,
-    Object? subsection = $none,
-    Object? byline = $none,
-    Object? type = $none,
-    Object? title = $none,
-    Object? abstract = $none,
-    Object? desFacet = $none,
-    Object? media = $none,
+    String? status,
+    String? copyright,
+    int? numResults,
+    List<ArticleModel>? results,
   }) => $apply(
     FieldCopyWithData({
-      if (column != $none) #column: column,
-      if (id != null) #id: id,
-      if (url != $none) #url: url,
-      if (source != $none) #source: source,
-      if (publishedDate != $none) #publishedDate: publishedDate,
-      if (section != $none) #section: section,
-      if (subsection != $none) #subsection: subsection,
-      if (byline != $none) #byline: byline,
-      if (type != $none) #type: type,
-      if (title != $none) #title: title,
-      if (abstract != $none) #abstract: abstract,
-      if (desFacet != $none) #desFacet: desFacet,
-      if (media != $none) #media: media,
+      if (status != null) #status: status,
+      if (copyright != null) #copyright: copyright,
+      if (numResults != null) #numResults: numResults,
+      if (results != null) #results: results,
     }),
   );
   @override
   ResultModel $make(CopyWithData data) => ResultModel(
-    column: data.get(#column, or: $value.column),
-    id: data.get(#id, or: $value.id),
-    url: data.get(#url, or: $value.url),
-    source: data.get(#source, or: $value.source),
-    publishedDate: data.get(#publishedDate, or: $value.publishedDate),
-    section: data.get(#section, or: $value.section),
-    subsection: data.get(#subsection, or: $value.subsection),
-    byline: data.get(#byline, or: $value.byline),
-    type: data.get(#type, or: $value.type),
-    title: data.get(#title, or: $value.title),
-    abstract: data.get(#abstract, or: $value.abstract),
-    desFacet: data.get(#desFacet, or: $value.desFacet),
-    media: data.get(#media, or: $value.media),
+    status: data.get(#status, or: $value.status),
+    copyright: data.get(#copyright, or: $value.copyright),
+    numResults: data.get(#numResults, or: $value.numResults),
+    results: data.get(#results, or: $value.results),
   );
 
   @override

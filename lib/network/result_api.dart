@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:news_project/network/models/article/article_model.dart';
+import 'package:news_project/network/models/result/result_model.dart';
 import 'constent_api.dart';
-import 'models/result/result_model.dart';
+import 'models/article/article_model.dart';
 
-class ResultArtical {
+class MostViewdResultArtical {
   final ConsteneApi _constentApi = ConsteneApi();
-  Future<ArticleModel> getallartical({required int period}) async {
+  Future<ResultModel> getallartical({required int period}) async {
     try {
       final url =
           "${_constentApi.baseURL}${_constentApi.endpointsMostViewedall}$period.json";
@@ -15,10 +15,11 @@ class ResultArtical {
         queryParameters: {"api-key": "WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9"},
         options: Options(headers: {"Accept": "application/json"}),
       );
-      return ArticleModelMapper.fromMap(response.data);
+      return ResultModelMapper.fromMap(response.data);
     } on DioException catch (error) {
       throw FormatException(error.response?.data["fault"]);
     } catch (error) {
       throw FormatException("Error:$error");
     }
-  }}
+  }
+}
