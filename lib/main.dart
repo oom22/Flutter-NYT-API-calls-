@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_project/features/navigation/screen/navigation_screen.dart';
 import 'network/result_api.dart';
 
 void main() async {
@@ -14,8 +15,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Check console for API output'))),
-    );
+    return MaterialApp(home: Scaffold(body: NavigationScreenState()));
   }
 }
