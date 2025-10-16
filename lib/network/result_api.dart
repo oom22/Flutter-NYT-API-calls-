@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:news_project/network/models/result/result_model.dart';
 import 'constent_api.dart';
-import 'models/article/article_model.dart';
 
 class MostViewdResultArtical {
   final ConsteneApi _constentApi = ConsteneApi();

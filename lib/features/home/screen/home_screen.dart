@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:news_project/network/models/result/result_model.dart';
 import 'package:news_project/network/result_api.dart';
 
 class HomeScreen extends StatefulWidget {
