@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_project/features/article_details/screen/article_details_screen.dart';
 import 'package:news_project/network/models/result/result_model.dart';
 import 'package:news_project/network/result_api.dart';
 
@@ -12,17 +13,18 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  Future<List<ArticleModel>>resPrinter() async {
+  Future<List<ArticleModel>> resPrinter() async {
     final result = MostViewdResultArtical();
     final res = await result.getAllViewdArticle(period: 1);
-    return res.results;  }
+    return res.results;
+  }
 
   @override
   void initState() {
     super.initState();
     resPrinter();
-
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: SafeArea(
         child: FutureBuilder<List<ArticleModel>>(
-          future:resPrinter() ,
+          future: resPrinter(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
@@ -77,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
                               article.abstract!,
-                              style: const TextStyle(fontSize: 14, ),
+                              style: const TextStyle(fontSize: 14),
                             ),
                           ),
                         if (article.byline != null)
@@ -98,16 +100,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: Colors.blueGrey,
                       size: 18,
                     ),
-                    onTap: (){
+                    onTap: () {
                       Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                          builder: (context) => HomeScreen(),
-                      )
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              ArticleDetailsScreen(article: articles[index]),
+                        ),
                       );
                     },
                   ),
-
                 );
               },
             );
@@ -115,4 +117,5 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
-  }}
+  }
+}

@@ -10,7 +10,7 @@ class ArticleDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageUrl = _pickImageUrl(article);
-    final published = _formatDate(article.publishedDate);
+    final published = article.publishedDate;
     final chips = <String>[
       if ((article.section ?? '').isNotEmpty) article.section!,
       if ((article.subsection ?? '').isNotEmpty) article.subsection!,
@@ -26,7 +26,7 @@ class ArticleDetailsScreen extends StatelessWidget {
             expandedHeight: 260,
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
-              onPressed: () => Navigator.of(context).maybePop(),
+              onPressed: () => Navigator.pop(context),
             ),
             actions: [
               IconButton(
@@ -37,7 +37,7 @@ class ArticleDetailsScreen extends StatelessWidget {
             ],
             flexibleSpace: FlexibleSpaceBar(
               background: imageUrl == null
-                  ? Container(color: Colors.grey.shade300)
+                  ? Container(color: Colors.grey)
                   : Ink.image(image: NetworkImage(imageUrl), fit: BoxFit.cover),
             ),
           ),
@@ -49,18 +49,13 @@ class ArticleDetailsScreen extends StatelessWidget {
                 children: [
                   if ((article.type ?? '').isNotEmpty)
                     Text(
-                      article.type!.toUpperCase(),
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        letterSpacing: 1.5,
-                        color: Colors.grey,
-                      ),
+                      article.type ?? "Type Unknown",
+                      style: TextStyle(color: Colors.grey, fontSize: 15),
                     ),
                   const SizedBox(height: 6),
                   Text(
                     article.title ?? 'Untitled article',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   if ((article.byline ?? '').isNotEmpty || published != null)
@@ -70,9 +65,10 @@ class ArticleDetailsScreen extends StatelessWidget {
                           Flexible(
                             child: Text(
                               article.byline!,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(color: Colors.grey[700]),
-                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.blueGrey,
+                                fontSize: 13,
+                              ),
                             ),
                           ),
                         if ((article.byline ?? '').isNotEmpty &&
@@ -81,8 +77,11 @@ class ArticleDetailsScreen extends StatelessWidget {
                         if (published != null)
                           Text(
                             published,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: Colors.grey[700]),
+
+                            style: TextStyle(
+                              color: Colors.blueGrey,
+                              fontSize: 13,
+                            ),
                           ),
                       ],
                     ),
@@ -106,15 +105,14 @@ class ArticleDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         ...(article.desFacet ?? [])
-                            .where((t) => t.trim().isNotEmpty)
+                            .where((t) => t.isNotEmpty)
                             .map(
                               (t) => Chip(
                                 label: Text(t),
                                 avatar: const Icon(Icons.tag, size: 16),
                                 visualDensity: VisualDensity.compact,
                               ),
-                            )
-                            .toList(),
+                            ),
                       ],
                     ),
                   const SizedBox(height: 20),
@@ -152,15 +150,6 @@ class ArticleDetailsScreen extends StatelessWidget {
       }
     } catch (_) {}
     return null;
-  }
-
-  String? _formatDate(String? iso) {
-    if (iso == null || iso.isEmpty) return null;
-    final dt = DateTime.tryParse(iso);
-    if (dt == null) return iso;
-    final mm = dt.month.toString().padLeft(2, '0');
-    final dd = dt.day.toString().padLeft(2, '0');
-    return '${dt.year}-$mm-$dd';
   }
 
   Future<void> _openUrl(String? url) async {
