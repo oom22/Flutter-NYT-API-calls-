@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news_project/network/models/result/result_model.dart';
 import 'package:news_project/network/result_api.dart';
-
 import '../../../network/models/article/article_model.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,12 +14,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final result = MostViewdResultArtical();
     final res = await result.getAllViewdArticle(period: 1);
     return res.results;  }
-
   @override
   void initState() {
     super.initState();
-    resPrinter();
-
+    // resPrinter();
   }
   @override
   Widget build(BuildContext context) {
@@ -48,7 +44,6 @@ class _HomeScreenState extends State<HomeScreen> {
             } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
               return const Center(child: Text('No articles found.'));
             }
-
             final articles = snapshot.data!;
             return ListView.builder(
               padding: const EdgeInsets.all(8.0),
@@ -62,8 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   elevation: 3,
                   margin: const EdgeInsets.symmetric(vertical: 8),
                   child: ListTile(
-                    title: Text(
-                      article.title ?? 'No Title',
+                    title: Text(article.title ?? 'No Title',
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -107,7 +101,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       );
                     },
                   ),
-
                 );
               },
             );
