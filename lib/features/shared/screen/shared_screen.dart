@@ -9,15 +9,23 @@ class MostSharedScreen extends StatefulWidget {
   State<MostSharedScreen> createState() => _MostSharedScreen();
 }
 class _MostSharedScreen extends State<MostSharedScreen> {
-  final result=GetIt.I<ResultArtical>();
-  Future<List<ArticleModel>>resPrinter() async {
-    final res=await result.getAllSharedArticle(period: 1);
-    return res.results;
-  }
-
+  final api = GetIt.instance<ResultArtical>();
+  int selectedPeriod = 1;
+  late Future<List<ArticleModel>> futureArticles;
   @override
   void initState() {
     super.initState();
+    futureArticles = fetchArticles();
+  }
+  Future<List<ArticleModel>> fetchArticles() async {
+    final res = await api.getAllSharedArticle(period: selectedPeriod);
+    return res.results;
+  }
+  void changePeriod(int period) {
+    setState(() {
+      selectedPeriod = period;
+      futureArticles = fetchArticles();
+    });
   }
   @override
   Widget build(BuildContext context) {
@@ -30,6 +38,17 @@ class _MostSharedScreen extends State<MostSharedScreen> {
           'Most Shared Articles',
           style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white),
         ),
+        actions: [
+          PopupMenuButton<int>(
+            icon: const Icon(Icons.more_vert,color: Colors.white,),
+            onSelected: changePeriod,
+            itemBuilder: (context) => const [
+              PopupMenuItem(value: 1, child: Text('1 day')),
+              PopupMenuItem(value: 7, child: Text('7 day')),
+              PopupMenuItem(value: 30, child: Text('30 day')),
+            ],
+          ),
+        ],
       ),
       body:
       CustomBuilder(
@@ -38,90 +57,7 @@ class _MostSharedScreen extends State<MostSharedScreen> {
             return res.results;
           }
       )
-      // SafeArea(
-      //   child: FutureBuilder<List<ArticleModel>>(
-      //     future:resPrinter() ,
-      //     builder: (context, snapshot) {
-      //       if (snapshot.connectionState == ConnectionState.waiting) {
-      //         return const Center(child: CircularProgressIndicator());
-      //       } else if (snapshot.hasError) {
-      //         return Center(
-      //           child: Text(
-      //             'Error: ${snapshot.error}',
-      //             style: const TextStyle(color: Colors.red),
-      //           ),
-      //         );
-      //       } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-      //         return const Center(child: Text('No articles found.'));
-      //       }
-      //
-      //       final articles = snapshot.data!;
-      //       return ListView.builder(
-      //         padding: const EdgeInsets.all(8.0),
-      //         itemCount: articles.length,
-      //         itemBuilder: (context, index) {
-      //           final article = articles[index];
-      //           return Card(
-      //             shape: RoundedRectangleBorder(
-      //               borderRadius: BorderRadius.circular(16),
-      //             ),
-      //             elevation: 3,
-      //             margin: const EdgeInsets.symmetric(vertical: 8),
-      //             child: ListTile(
-      //               title: Text(
-      //                 article.title ?? 'No Title',
-      //                 style: const TextStyle(
-      //                   fontWeight: FontWeight.bold,
-      //                   fontSize: 16,
-      //                 ),
-      //               ),
-      //               subtitle: Column(
-      //                 crossAxisAlignment: CrossAxisAlignment.start,
-      //                 children: [
-      //                   if (article.abstract != null)
-      //                     Padding(
-      //                       padding: const EdgeInsets.only(top: 6),
-      //                       child: Text(
-      //                         article.abstract!,
-      //                         overflow: TextOverflow.ellipsis,
-      //                         maxLines: 1,
-      //                         style: const TextStyle(fontSize: 14, ),
-      //                       ),
-      //                     ),
-      //                   if (article.byline != null)
-      //                     Padding(
-      //                       padding: const EdgeInsets.only(top: 4),
-      //                       child: Text(
-      //                         article.byline!,
-      //                         style: const TextStyle(
-      //                           color: Colors.grey,
-      //                           fontSize: 12,
-      //                         ),
-      //                       ),
-      //                     ),
-      //                 ],
-      //               ),
-      //               trailing: const Icon(
-      //                 Icons.arrow_forward_ios_rounded,
-      //                 color: Colors.blueGrey,
-      //                 size: 18,
-      //               ),
-      //               onTap: (){
-      //                 Navigator.push(
-      //                     context,
-      //                     MaterialPageRoute(
-      //                       builder: (context) => ArticleDetailsScreen(article: article,),
-      //                     )
-      //                 );
-      //               },
-      //             ),
-      //
-      //           );
-      //         },
-      //       );
-      //     },
-      //   ),
-      // ),
+
     );
   }}
 
