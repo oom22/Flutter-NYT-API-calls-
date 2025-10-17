@@ -17,7 +17,6 @@ class ArticleDetailsScreen extends StatelessWidget {
       if ((article.section ?? '').isNotEmpty) article.section!,
       if ((article.subsection ?? '').isNotEmpty) article.subsection!,
       if ((article.source ?? '').isNotEmpty) article.source!,
-      if ((article.column ?? '').isNotEmpty) article.column!,
     ];
 
     return Scaffold(
