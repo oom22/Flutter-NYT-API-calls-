@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news_project/network/models/article/article_model.dart';
+import 'package:news_project/network/models/media/media_model.dart';
+import 'package:news_project/network/models/media_metadata/media-metadata_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ArticleDetailsScreen extends StatelessWidget {
@@ -22,19 +24,11 @@ class ArticleDetailsScreen extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            pinned: true,
             expandedHeight: 260,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
+              icon: const Icon(Icons.arrow_back, color: Colors.white),
               onPressed: () => Navigator.pop(context),
             ),
-            actions: [
-              IconButton(
-                tooltip: 'Open in browser',
-                icon: const Icon(Icons.open_in_new),
-                onPressed: () => _openUrl(article.url),
-              ),
-            ],
             flexibleSpace: FlexibleSpaceBar(
               background: imageUrl == null
                   ? Container(color: Colors.grey)
@@ -49,7 +43,7 @@ class ArticleDetailsScreen extends StatelessWidget {
                 children: [
                   if ((article.type ?? '').isNotEmpty)
                     Text(
-                      article.type ?? "Type Unknown",
+                      article.type!,
                       style: TextStyle(color: Colors.grey, fontSize: 15),
                     ),
                   const SizedBox(height: 6),
@@ -58,31 +52,28 @@ class ArticleDetailsScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  if ((article.byline ?? '').isNotEmpty || published != null)
+                  if ((article.byline ?? '').isNotEmpty)
                     Row(
                       children: [
-                        if ((article.byline ?? '').isNotEmpty)
-                          Flexible(
-                            child: Text(
-                              article.byline!,
-                              style: TextStyle(
-                                color: Colors.blueGrey,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ),
-                        if ((article.byline ?? '').isNotEmpty &&
-                            published != null)
-                          const SizedBox(width: 10),
-                        if (published != null)
-                          Text(
-                            published,
-
+                        Flexible(
+                          child: Text(
+                            article.byline!,
                             style: TextStyle(
                               color: Colors.blueGrey,
                               fontSize: 13,
                             ),
                           ),
+                        ),
+                        if (published != null) const SizedBox(width: 10),
+
+                        Text(
+                          published!,
+
+                          style: TextStyle(
+                            color: Colors.blueGrey,
+                            fontSize: 13,
+                          ),
+                        ),
                       ],
                     ),
                   const SizedBox(height: 12),
@@ -109,7 +100,6 @@ class ArticleDetailsScreen extends StatelessWidget {
                             .map(
                               (t) => Chip(
                                 label: Text(t),
-                                avatar: const Icon(Icons.tag, size: 16),
                                 visualDensity: VisualDensity.compact,
                               ),
                             ),
@@ -137,16 +127,12 @@ class ArticleDetailsScreen extends StatelessWidget {
   String? _pickImageUrl(ArticleModel a) {
     if ((a.media ?? []).isEmpty) return null;
     try {
-      final dynamic firstMedia = a.media!.first;
-      final metaList = firstMedia.mediaMetadata as List<dynamic>?;
+      final MediaModel firstMedia = a.media!.first;
+      final metaList = firstMedia.mediaMetadata as List<MediaMetadataModel>?;
       if (metaList != null && metaList.isNotEmpty) {
         final dynamic last = metaList.last;
         final url = last.url;
         if (url is String && url.trim().isNotEmpty) return url;
-      }
-      final fallbackUrl = firstMedia.url;
-      if (fallbackUrl is String && fallbackUrl.trim().isNotEmpty) {
-        return fallbackUrl;
       }
     } catch (_) {}
     return null;
@@ -155,8 +141,7 @@ class ArticleDetailsScreen extends StatelessWidget {
   Future<void> _openUrl(String? url) async {
     if (url == null || url.isEmpty) return;
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }
