@@ -18,7 +18,8 @@ class _nameState extends State<NavigationScreenState> {
           controller.index = index;
           setState(() {});
         },
-
+          selectedItemColor: Color(0xFF01565D),
+        unselectedItemColor: Colors.grey,
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "home"),
           BottomNavigationBarItem(icon: Icon(Icons.share), label: 'shared'),

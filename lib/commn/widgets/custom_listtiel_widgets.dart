@@ -1,142 +1,101 @@
-// import 'package:flutter/cupertino.dart';
-// import 'package:flutter/material.dart';
-//
-// class CustomListTiel extends StatelessWidget{
-//   final String titel;
-//   final String abstract;
-//   final String byline;
-//   final String publishedDate;
-//   final String section;
-//   const CustomListTiel({ required this.titel, required this.abstract,required  this.byline, required this.publishedDate, required this.section});
-//   @override
-//   Widget build(BuildContext context) {
-// return ListTile(
-//   title:Text(titel),
-//     subtitle:Text(abstract),
-//
-//     trailing:IconButton(onPressed: (){}, icon: Icon(Icons.chevron_right)),
-// );
-//   }
-//
-// }
-//
-// import 'package:flutter/material.dart';
-//
-// import '../../network/models/article/article_model.dart';
-//
-// class CustomListTile extends StatelessWidget {
-//   final ArticleModel article;
-//
-//   const CustomListTile({required this.article, super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Card(
-//       margin: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-//       child: ListTile(
-//         title: Text(article.title ?? '', style: TextStyle(fontWeight: FontWeight.bold)),
-//         subtitle: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             SizedBox(height: 4),
-//             Text(article.abstract ?? ''),
-//             SizedBox(height: 6),
-//             Row(
-//               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//               children: [
-//                 Text(article.byline ?? 'No data', style: TextStyle(fontStyle: FontStyle.italic)),
-//                 Text(article.publishedDate ?? ''),
-//                 Text(article.section ?? '', style: TextStyle(fontWeight: FontWeight.w500)),
-//               ],
-//             ),
-//           ],
-//         ),
-//         isThreeLine: true,
-//         trailing: IconButton(
-//           onPressed: () {},
-//           icon: Icon(Icons.chevron_right),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
+import '../../features/article_details/screen/article_details_screen.dart';
 import '../../network/models/article/article_model.dart';
 
-class CustomListTile extends StatelessWidget {
-  final ArticleModel article;
+class CustomBuilder extends StatelessWidget {
+  final Future<List<ArticleModel>> Function() fetchArticles;
 
-  const CustomListTile({
-    required this.article,
+  const CustomBuilder({
     super.key,
+    required this.fetchArticles,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(10),
-        title: Text(
-          article.title?.trim().isNotEmpty == true
-              ? article.title! : 'no data',
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 4.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (article.abstract?.isNotEmpty == true) ...[
-                Text(
-                  article.abstract!,
-                  maxLines: 3,
+    return FutureBuilder<List<ArticleModel>>(
+      future: fetchArticles(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        } else if (snapshot.hasError) {
+          return Center(
+            child: Text(
+              'Error: ${snapshot.error}',
+              style: const TextStyle(color: Colors.red),
+            ),
+          );
+        } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          return const Center(child: Text('No articles found.'));
+        }
+
+        final articles = snapshot.data!;
+
+        return ListView.builder(
+          padding: const EdgeInsets.all(8.0),
+          itemCount: articles.length,
+          itemBuilder: (context, index) {
+            final article = articles[index];
+            return Card(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              elevation: 3,
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              child: ListTile(
+                title: Text(
+                  article.title ?? 'No Title',
                   overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
-                const SizedBox(height: 8),
-              ],
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      article.byline?.isNotEmpty == true
-                          ? article.byline!
-                          : 'Error name',
-                      style: const TextStyle(
-                        fontStyle: FontStyle.italic,
-                        fontSize: 12,
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (article.abstract != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          article.abstract!,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: const TextStyle(fontSize: 14),
+                        ),
                       ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  Text(
-                    article.publishedDate ?? '',
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Text(
-                article.section ?? '',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w500,
-                  color: Colors.blueGrey,
+                    if (article.byline != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          article.byline!,
+                          style: const TextStyle(
+                            color: Colors.grey,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
+                trailing: const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: Colors.blueGrey,
+                  size: 18,
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          ArticleDetailsScreen(article: article),
+                    ),
+                  );
+                },
               ),
-            ],
-          ),
-        ),
-        trailing: const Icon(Icons.chevron_right),
-      ),
+            );
+          },
+        );
+      },
     );
   }
-
 }

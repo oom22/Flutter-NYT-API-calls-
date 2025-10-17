@@ -7,8 +7,8 @@ part 'media-metadata_model.mapper.dart';
 class MediaMetadataModel with MediaMetadataModelMappable {
   final String url;
   final String format;
-  final String height;
-  final String width;
+  final int height;
+  final int width;
 
   MediaMetadataModel(  {
     required this.url,

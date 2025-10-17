@@ -9,7 +9,7 @@ part '../article/article_model.mapper.dart';
 class ArticleModel with ArticleModelMappable {
   final String? url;
   final String? source;
-  final String id;
+  final int id;
   @MappableField(key: 'published_date')
   final String? publishedDate;
   // final String updated;
