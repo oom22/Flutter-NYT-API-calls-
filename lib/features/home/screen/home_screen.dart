@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news_project/network/result_api.dart';
 import '../../../network/models/article/article_model.dart';
+import '../../article_details/screen/article_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   HomeScreen({super.key});
@@ -8,7 +9,6 @@ class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
-
 class _HomeScreenState extends State<HomeScreen> {
   Future<List<ArticleModel>>resPrinter() async {
     final result = MostViewdResultArtical();
@@ -58,6 +58,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   margin: const EdgeInsets.symmetric(vertical: 8),
                   child: ListTile(
                     title: Text(article.title ?? 'No Title',
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -71,6 +73,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
                               article.abstract!,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
                               style: const TextStyle(fontSize: 14, ),
                             ),
                           ),
@@ -96,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                          builder: (context) => HomeScreen(),
+                          builder: (context) => ArticleDetailsScreen(article: article,),
                       )
                       );
                     },

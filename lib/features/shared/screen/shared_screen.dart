@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:news_project/network/result_api.dart';
 
 import '../../../network/models/article/article_model.dart';
+import '../../article_details/screen/article_details_screen.dart';
 import '../../home/screen/home_screen.dart';
 
 class MostSharedScreen extends StatefulWidget {
@@ -100,7 +101,7 @@ class _MostSharedScreen extends State<MostSharedScreen> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => HomeScreen(),
+                            builder: (context) => ArticleDetailsScreen(article: article,),
                           )
                       );
                     },
