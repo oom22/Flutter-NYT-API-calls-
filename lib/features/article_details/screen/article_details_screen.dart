@@ -113,6 +113,9 @@ class ArticleDetailsScreen extends StatelessWidget {
                         icon: const Icon(Icons.open_in_browser),
                         label: const Text('Read full article'),
                         onPressed: () => _openUrl(article.url),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Color(0xFF01565D)
+                        ),
                       ),
                     ),
                 ],

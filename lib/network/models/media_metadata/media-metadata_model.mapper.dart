@@ -28,13 +28,13 @@ class MediaMetadataModelMapper extends ClassMapperBase<MediaMetadataModel> {
     'format',
     _$format,
   );
-  static String _$height(MediaMetadataModel v) => v.height;
-  static const Field<MediaMetadataModel, String> _f$height = Field(
+  static int _$height(MediaMetadataModel v) => v.height;
+  static const Field<MediaMetadataModel, int> _f$height = Field(
     'height',
     _$height,
   );
-  static String _$width(MediaMetadataModel v) => v.width;
-  static const Field<MediaMetadataModel, String> _f$width = Field(
+  static int _$width(MediaMetadataModel v) => v.width;
+  static const Field<MediaMetadataModel, int> _f$width = Field(
     'width',
     _$width,
   );
@@ -127,7 +127,7 @@ abstract class MediaMetadataModelCopyWith<
   $Out
 >
     implements ClassCopyWith<$R, $In, $Out> {
-  $R call({String? url, String? format, String? height, String? width});
+  $R call({String? url, String? format, int? height, int? width});
   MediaMetadataModelCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
   );
@@ -142,15 +142,14 @@ class _MediaMetadataModelCopyWithImpl<$R, $Out>
   late final ClassMapperBase<MediaMetadataModel> $mapper =
       MediaMetadataModelMapper.ensureInitialized();
   @override
-  $R call({String? url, String? format, String? height, String? width}) =>
-      $apply(
-        FieldCopyWithData({
-          if (url != null) #url: url,
-          if (format != null) #format: format,
-          if (height != null) #height: height,
-          if (width != null) #width: width,
-        }),
-      );
+  $R call({String? url, String? format, int? height, int? width}) => $apply(
+    FieldCopyWithData({
+      if (url != null) #url: url,
+      if (format != null) #format: format,
+      if (height != null) #height: height,
+      if (width != null) #width: width,
+    }),
+  );
   @override
   MediaMetadataModel $make(CopyWithData data) => MediaMetadataModel(
     url: data.get(#url, or: $value.url),

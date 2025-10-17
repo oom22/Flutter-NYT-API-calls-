@@ -5,8 +5,8 @@ class ConsteneApi {
   Dio dio = Dio();
   String endpointsMostEmailed = "/emailed/";
   String endpointsMostShared = "/shared/";
-  String endpointsMostSharedType = "/shared/{period}/{share_type}.json";
-  String endpointsMostViewed = "/viewed/{period}.json";
+  // String endpointsMostSharedType = "/shared/{period}/{share_type}.json";
+  // String endpointsMostViewed = "/viewed/{period}.json";
   String endpointsMostViewedall = "/mostviewed/all-sections/";
 
   //Api Key:
