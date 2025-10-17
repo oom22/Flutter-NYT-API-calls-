@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:news_project/network/models/result/result_model.dart';
 import 'constent_api.dart';
 
-class MostViewdResultArtical {
+class ResultArtical {
   final ConsteneApi _constentApi = ConsteneApi();
   Future<ResultModel> getAllViewdArticle({required int period}) async {
     try {
@@ -21,10 +21,9 @@ class MostViewdResultArtical {
       throw FormatException("Error:$error");
     }
   }
-}
-
-class MostSharedResultArtical {
-  final ConsteneApi _constentApi = ConsteneApi();
+  ///
+  ///
+  ///
   Future<ResultModel> getAllSharedArticle({required int period}) async {
     try {
       final url =
@@ -42,10 +41,9 @@ class MostSharedResultArtical {
       throw FormatException("Error:$error");
     }
   }
-}
-
-class MostMailedResultArtical {
-  final ConsteneApi _constentApi = ConsteneApi();
+  //
+//
+//
   Future<ResultModel> getAllMailedArtical({required int period}) async {
     try {
       final url =
@@ -63,4 +61,5 @@ class MostMailedResultArtical {
       throw FormatException("Error:$error");
     }
   }
+
 }

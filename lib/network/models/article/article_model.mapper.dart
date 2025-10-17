@@ -28,8 +28,8 @@ class ArticleModelMapper extends ClassMapperBase<ArticleModel> {
     _$column,
     opt: true,
   );
-  static String _$id(ArticleModel v) => v.id;
-  static const Field<ArticleModel, String> _f$id = Field('id', _$id);
+  static int _$id(ArticleModel v) => v.id;
+  static const Field<ArticleModel, int> _f$id = Field('id', _$id);
   static String? _$url(ArticleModel v) => v.url;
   static const Field<ArticleModel, String> _f$url = Field(
     'url',
@@ -200,7 +200,7 @@ abstract class ArticleModelCopyWith<$R, $In extends ArticleModel, $Out>
   get media;
   $R call({
     String? column,
-    String? id,
+    int? id,
     String? url,
     String? source,
     String? publishedDate,
@@ -245,7 +245,7 @@ class _ArticleModelCopyWithImpl<$R, $Out>
   @override
   $R call({
     Object? column = $none,
-    String? id,
+    int? id,
     Object? url = $none,
     Object? source = $none,
     Object? publishedDate = $none,
