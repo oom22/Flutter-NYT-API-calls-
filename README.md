@@ -24,7 +24,6 @@ Users can browse trending articles by time period or category, view the most vie
 
 ## ⚙️ Setup & Installation:
 .1- **Clone the repository**
-   ```bash
    git clone https://github.com/Camp-management/project-news-omar_shatha_team
 
 2- Navigate to the project folder:
@@ -35,6 +34,31 @@ flutter pub get
 
 4-Run the app:
 flutter run
+
+##  Challenges & Solutions:
+
+Implementing clean code architecture and separating business logic from UI.
+
+Managing dependencies using get_it.
+
+Handling API integration, loading states, and error responses.
+
+Structuring models efficiently with dart_mappable.
+
+## Screenshots:
+
+
+
+
+
+
+
+
+
+# Team:
+-Shatha Alblawi
+-Omar Alharbi
+
 
 
 
