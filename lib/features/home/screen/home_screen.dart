@@ -5,6 +5,7 @@ import 'package:news_project/commn/widgets/custom_listtiel_widgets.dart';
 import 'package:news_project/commn/widgets/custom_popup_menu.dart';
 import 'package:news_project/network/errors/exception_handling.dart';
 import 'package:news_project/network/method/result_api.dart';
+import '../../../main.dart';
 import '../../../network/models/article/article_model.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,8 +17,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final api = GetIt.instance<ResultArtical>();
-
   int selectedPeriod = 1;
+
   // كاشنق لكل مدة
   final Map<int, List<ArticleModel>> _cache = {};
   Future<void>? _prefetchFuture;
@@ -27,6 +28,8 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _prefetchFuture = _prefetchAll(); // ننشئها مع بداية الصفحة
   }
+
+
 
   // يحملها جميعها
   Future<void> _prefetchAll() async {
@@ -88,6 +91,16 @@ class _HomeScreenState extends State<HomeScreen> {
           'Most Viewed Articles',
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
+        leading: IconButton(
+          icon: Icon(
+            MyApp.of(context)!.isLightTheme ? Icons.dark_mode : Icons.light_mode,
+            color: Colors.white,
+          ),
+          onPressed: () {
+            MyApp.of(context)!.toggleTheme();
+          },
+        ),
+
         actions: [CustomPopupMenu(onSelected: changePeriod)],
       ),
       body: CustomBuilder(fetchArticles: fetchArticles),
