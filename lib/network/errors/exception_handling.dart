@@ -24,7 +24,6 @@ class ExceptionHandling {
     return e.message ?? 'Unexpected network error.';
   }
 
-  // Keep helpers private.
   static String _extractFaultMessage(dynamic data) {
     try {
       if (data is Map && data['fault'] is Map) {
