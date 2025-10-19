@@ -1,9 +1,10 @@
 // lib/features/most_shared/screen/most_shared_screen.dart
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:news_project/network/errors/exception_handling.dart';
 import 'package:news_project/network/models/article/article_model.dart';
 import '../../../network/method/result_api.dart';
-import '../../../network/models/result/result_model.dart';
 import '../../../commn/widgets/custom_listtiel_widgets.dart';
 
 class MostSharedScreen extends StatefulWidget {
@@ -24,8 +25,21 @@ class _MostSharedScreenState extends State<MostSharedScreen> {
   }
 
   Future<List<ArticleModel>> fetchArticles() async {
-    final res = await api.getAllSharedArticle(period: selectedPeriod);
-    return res.results;
+    try {
+      final res = await api.getAllSharedArticle(period: selectedPeriod);
+      return res.results;
+    } catch (e) {
+      if (mounted) {
+        final errorMessage = e is DioException
+            ? ExceptionHandling.safeError(e)
+            : e.toString();
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(errorMessage)));
+      }
+
+      return <ArticleModel>[];
+    }
   }
 
   void changePeriod(int period) {
