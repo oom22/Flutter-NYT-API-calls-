@@ -13,6 +13,7 @@ Users can browse trending articles by time period or category, view the most vie
 - **Modern and intuitive user interface.**  
 - **Dependency Injection** using `get_it` for clean code organization.  
 - **Data modeling** using `dart_mappable` for easy JSON serialization.
+- Dark & lih=ght mode
   
 ##Technology :
 -Flutter
@@ -21,6 +22,7 @@ Users can browse trending articles by time period or category, view the most vie
 -Get_it
 -dart_mappable
 -url_luncher
+-git_storeg
 
 ## ⚙️ Setup & Installation:
 .1- **Clone the repository**
