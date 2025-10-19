@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
+import 'package:news_project/network/favorites/favorites_list.dart';
 import 'package:news_project/network/models/article/article_model.dart';
 import 'package:news_project/network/models/media/media_model.dart';
 import 'package:news_project/network/models/media_metadata/media-metadata_model.dart';
@@ -33,6 +35,23 @@ class ArticleDetailsScreen extends StatelessWidget {
                   ? Container(color: Colors.grey)
                   : Ink.image(image: NetworkImage(imageUrl), fit: BoxFit.cover),
             ),
+            actions: [
+              ValueListenableBuilder<List<ArticleModel>>(
+                valueListenable: GetIt.I<FavoritesRepo>().favorites,
+                builder: (_, favs, __) {
+                  final repo = GetIt.I<FavoritesRepo>();
+                  final isFav = repo.isFavorite(article);
+                  return IconButton(
+                    tooltip: isFav
+                        ? 'Remove from favorites'
+                        : 'Add to favorites',
+                    icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+                    color: Colors.white,
+                    onPressed: () => repo.toggle(article),
+                  );
+                },
+              ),
+            ],
           ),
           SliverToBoxAdapter(
             child: Padding(
@@ -113,7 +132,7 @@ class ArticleDetailsScreen extends StatelessWidget {
                         label: const Text('Read full article'),
                         onPressed: () => _openUrl(article.url),
                         style: FilledButton.styleFrom(
-                          backgroundColor: Color(0xFF01565D)
+                          backgroundColor: Color(0xFF01565D),
                         ),
                       ),
                     ),
