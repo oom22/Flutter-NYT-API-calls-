@@ -1,4 +1,3 @@
-// lib/features/most_shared/screen/most_shared_screen.dart
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
@@ -26,7 +25,9 @@ class _MostSharedScreenState extends State<MostSharedScreen> {
 
   Future<List<ArticleModel>> fetchArticles() async {
     try {
-      final res = await api.getAllSharedArticle(period: selectedPeriod);
+      final res = await GetIt.I<ResultArtical>().getAllSharedArticle(
+        period: selectedPeriod,
+      );
       return res.results;
     } catch (e) {
       if (mounted) {

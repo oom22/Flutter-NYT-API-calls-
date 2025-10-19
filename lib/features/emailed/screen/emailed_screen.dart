@@ -26,7 +26,9 @@ class _MostEmailedScreen extends State<MostEmailedScreen> {
 
   Future<List<ArticleModel>> fetchArticles() async {
     try {
-      final res = await api.getAllMailedArtical(period: selectedPeriod);
+      final res = await GetIt.I<ResultArtical>().getAllMailedArtical(
+        period: selectedPeriod,
+      );
       return res.results;
     } catch (e) {
       if (mounted) {

@@ -25,7 +25,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<List<ArticleModel>> fetchArticles() async {
     try {
-      final res = await api.getAllViewdArticle(period: selectedPeriod);
+      final res = await GetIt.I<ResultArtical>().getAllViewdArticle(
+        period: selectedPeriod,
+      );
       return res.results;
     } catch (e) {
       if (mounted) {
