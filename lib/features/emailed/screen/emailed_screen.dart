@@ -3,34 +3,45 @@ import 'package:get_it/get_it.dart';
 import '../../../commn/widgets/custom_listtiel_widgets.dart';
 import '../../../network/method/result_api.dart';
 import '../../../network/models/article/article_model.dart';
-import '../../../network/method/result_api.dart';
-import '../../../network/models/result/result_model.dart';
-import '../../../commn/widgets/custom_listtiel_widgets.dart';
 
 class MostEmailedScreen extends StatefulWidget {
   const MostEmailedScreen({super.key});
 
   @override
-  State<MostEmailedScreen> createState() => _MostEmailedScreenState();
+  State<MostEmailedScreen> createState() => _MostEmailedScreen();
 }
 
-class _MostEmailedScreenState extends State<MostEmailedScreen> {
-  late final ResultArtical api;
-
+class _MostEmailedScreen extends State<MostEmailedScreen> {
+  final api = GetIt.instance<ResultArtical>();
+  int selectedPeriod = 1;
+  late Future<List<ArticleModel>> futureArticles;
   @override
   void initState() {
     super.initState();
-    api = GetIt.I<ResultArtical>();
+    futureArticles = fetchArticles();
+  }
+
+  Future<List<ArticleModel>> fetchArticles() async {
+    final res = await api.getAllMailedArtical(period: selectedPeriod);
+    return res.results;
+  }
+
+  void changePeriod(int period) {
+    setState(() {
+      selectedPeriod = period;
+      futureArticles = fetchArticles();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final api = GetIt.instance<ResultArtical>();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF01565D),
+        backgroundColor: Color(0xFF01565D),
         centerTitle: true,
         title: const Text(
-          'Most Emailed',
+          'Most Shared By Emaild ',
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         actions: [
@@ -45,36 +56,10 @@ class _MostEmailedScreenState extends State<MostEmailedScreen> {
           ),
         ],
       ),
-      body: FutureBuilder<ResultModel>(
-        future: api.getAllMailedArtical(period: 1),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      snapshot.error.toString(),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: () => setState(() {}),
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }
-
-          final articles = snapshot.data!.results;
-          return CustomBuilder(fetchArticles: () async => articles);
+      body: CustomBuilder(
+        fetchArticles: () async {
+          final res = await api.getAllMailedArtical(period: 1);
+          return res.results;
         },
       ),
     );

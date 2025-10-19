@@ -73,19 +73,20 @@ class ResultArtical {
   }
 
   Future<ResultModel> getAllMailedArtical({required int period}) async {
-    final url =
-        "${_constentApi.baseURL}${_constentApi.endpointsMostEmailed}$period.json";
     try {
+      final url =
+          "${_constentApi.baseURL}${_constentApi.endpointsMostEmailed}$period.json";
+
       final response = await _constentApi.dio.get(
         url,
         queryParameters: {"api-key": "WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9"},
         options: Options(headers: {"Accept": "application/json"}),
       );
       return ResultModelMapper.fromMap(response.data);
-    } on DioException catch (e) {
-      throw Exception(_safeError(e));
-    } catch (_) {
-      throw Exception('Failed to parse response.');
+    } on DioException catch (error) {
+      throw FormatException(error.response?.data["fault"]);
+    } catch (error) {
+      throw FormatException("Error:$error");
     }
   }
 }

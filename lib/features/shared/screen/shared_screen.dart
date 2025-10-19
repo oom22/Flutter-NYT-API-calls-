@@ -1,6 +1,7 @@
 // lib/features/most_shared/screen/most_shared_screen.dart
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:news_project/network/models/article/article_model.dart';
 import '../../../network/method/result_api.dart';
 import '../../../network/models/result/result_model.dart';
 import '../../../commn/widgets/custom_listtiel_widgets.dart';
@@ -13,12 +14,25 @@ class MostSharedScreen extends StatefulWidget {
 }
 
 class _MostSharedScreenState extends State<MostSharedScreen> {
-  late final ResultArtical api;
-
+  final api = GetIt.instance<ResultArtical>();
+  int selectedPeriod = 1;
+  late Future<List<ArticleModel>> futureArticles;
   @override
   void initState() {
     super.initState();
-    api = GetIt.I<ResultArtical>();
+    futureArticles = fetchArticles();
+  }
+
+  Future<List<ArticleModel>> fetchArticles() async {
+    final res = await api.getAllMailedArtical(period: selectedPeriod);
+    return res.results;
+  }
+
+  void changePeriod(int period) {
+    setState(() {
+      selectedPeriod = period;
+      futureArticles = fetchArticles();
+    });
   }
 
   @override

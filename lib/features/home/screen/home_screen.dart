@@ -12,15 +12,25 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final result = GetIt.I.get<ResultArtical>();
-  Future<List<ArticleModel>> resPrinter() async {
-    final res = await result.getAllViewdArticle(period: 1);
-    return res.results;
-  }
-
+  final api = GetIt.instance<ResultArtical>();
+  int selectedPeriod = 1;
+  late Future<List<ArticleModel>> futureArticles;
   @override
   void initState() {
     super.initState();
+    futureArticles = fetchArticles();
+  }
+
+  Future<List<ArticleModel>> fetchArticles() async {
+    final res = await api.getAllMailedArtical(period: selectedPeriod);
+    return res.results;
+  }
+
+  void changePeriod(int period) {
+    setState(() {
+      selectedPeriod = period;
+      futureArticles = fetchArticles();
+    });
   }
 
   @override
@@ -35,9 +45,14 @@ class _HomeScreenState extends State<HomeScreen> {
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Icon(Icons.more_vert, color: Colors.white),
+          PopupMenuButton<int>(
+            icon: const Icon(Icons.more_vert, color: Colors.white),
+            onSelected: changePeriod,
+            itemBuilder: (context) => const [
+              PopupMenuItem(value: 1, child: Text('1 day')),
+              PopupMenuItem(value: 7, child: Text('7 day')),
+              PopupMenuItem(value: 30, child: Text('30 day')),
+            ],
           ),
         ],
       ),
