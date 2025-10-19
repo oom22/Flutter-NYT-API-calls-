@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:news_project/commn/widgets/custom_listtiel_widgets.dart';
+import 'package:news_project/commn/widgets/custom_popup_menu.dart';
 import 'package:news_project/network/errors/exception_handling.dart';
 import 'package:news_project/network/method/result_api.dart';
 import '../../../network/models/article/article_model.dart';
@@ -87,17 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
           'Most Viewed Articles',
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        actions: [
-          PopupMenuButton<int>(
-            icon: const Icon(Icons.more_vert, color: Colors.white),
-            onSelected: changePeriod,
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 1, child: Text('1 day')),
-              PopupMenuItem(value: 7, child: Text('7 day')),
-              PopupMenuItem(value: 30, child: Text('30 day')),
-            ],
-          ),
-        ],
+        actions: [CustomPopupMenu(onSelected: changePeriod)],
       ),
       body: CustomBuilder(fetchArticles: fetchArticles),
     );
