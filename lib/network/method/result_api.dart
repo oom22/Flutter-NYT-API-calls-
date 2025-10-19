@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:news_project/network/models/result/result_model.dart';
 import 'constent_api.dart';
 
-// ---- minimal helpers (no new classes) ----
 String _extractFaultMessage(dynamic data) {
   try {
     if (data is Map && data['fault'] is Map) {
@@ -14,7 +13,7 @@ String _extractFaultMessage(dynamic data) {
   return '';
 }
 
-String _friendlyDioMessage(DioException e) {
+String _safeError(DioException e) {
   if (e.type == DioExceptionType.connectionTimeout ||
       e.type == DioExceptionType.sendTimeout ||
       e.type == DioExceptionType.receiveTimeout) {
@@ -26,7 +25,7 @@ String _friendlyDioMessage(DioException e) {
   if (e.type == DioExceptionType.badResponse) {
     final status = e.response?.statusCode;
     final fault = _extractFaultMessage(e.response?.data);
-    if (fault.isNotEmpty) return fault; // e.g., "Invalid ApiKey"
+    if (fault.isNotEmpty) return fault;
     if (status == 401 || status == 403) return 'Unauthorized.';
     if (status == 404) return 'Not found.';
     if (status != null && status >= 500)
@@ -36,18 +35,10 @@ String _friendlyDioMessage(DioException e) {
   return e.message ?? 'Unexpected network error.';
 }
 
-void _ensurePeriod(int p) {
-  if (p != 1 && p != 7 && p != 30) {
-    throw Exception('Period must be 1, 7, or 30.');
-  }
-}
-// ------------------------------------------
-
 class ResultArtical {
   final ConsteneApi _constentApi = ConsteneApi();
 
   Future<ResultModel> getAllViewdArticle({required int period}) async {
-    _ensurePeriod(period);
     final url =
         "${_constentApi.baseURL}${_constentApi.endpointsMostViewedall}$period.json";
     try {
@@ -58,14 +49,13 @@ class ResultArtical {
       );
       return ResultModelMapper.fromMap(response.data);
     } on DioException catch (e) {
-      throw Exception(_friendlyDioMessage(e));
+      throw Exception(_safeError(e));
     } catch (_) {
       throw Exception('Failed to parse response.');
     }
   }
 
   Future<ResultModel> getAllSharedArticle({required int period}) async {
-    _ensurePeriod(period);
     final url =
         "${_constentApi.baseURL}${_constentApi.endpointsMostShared}$period.json";
     try {
@@ -76,14 +66,13 @@ class ResultArtical {
       );
       return ResultModelMapper.fromMap(response.data);
     } on DioException catch (e) {
-      throw Exception(_friendlyDioMessage(e));
+      throw Exception(_safeError(e));
     } catch (_) {
       throw Exception('Failed to parse response.');
     }
   }
 
   Future<ResultModel> getAllMailedArtical({required int period}) async {
-    _ensurePeriod(period);
     final url =
         "${_constentApi.baseURL}${_constentApi.endpointsMostEmailed}$period.json";
     try {
@@ -94,7 +83,7 @@ class ResultArtical {
       );
       return ResultModelMapper.fromMap(response.data);
     } on DioException catch (e) {
-      throw Exception(_friendlyDioMessage(e));
+      throw Exception(_safeError(e));
     } catch (_) {
       throw Exception('Failed to parse response.');
     }

@@ -19,7 +19,7 @@ class FavoritesRepo {
             try {
               return ArticleModelMapper.fromJson(s);
             } catch (_) {
-              return null; // skip corrupted entries
+              return null;
             }
           })
           .whereType<ArticleModel>()
@@ -35,9 +35,12 @@ class FavoritesRepo {
 
   void toggle(ArticleModel a) {
     final list = List<ArticleModel>.from(favorites.value);
+    //adds indexes that are not favorited
     final i = list.indexWhere((x) => x.id == a.id);
+    // removes the indexes
     if (i >= 0) {
       list.removeAt(i);
+      // adds the items that are favorated
     } else {
       list.add(a);
     }
