@@ -49,12 +49,7 @@ Structuring models efficiently with dart_mappable.
 
 ## Screenshots:
 
-
-
-
-
-
-
+https://github.com/user-attachments/assets/fd6fbb56-c39d-4788-88b2-610d0edafeae
 
 
 # Team:
