@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:news_project/commn/widgets/thumbnail_widget.dart';
 import '../../features/article_details/screen/article_details_screen.dart';
 import '../../network/models/article/article_model.dart';
+import '../../network/models/media/media_model.dart';
+import '../../network/models/media_metadata/media-metadata_model.dart';
 
 class CustomBuilder extends StatelessWidget {
   final Future<List<ArticleModel>> Function() fetchArticles;
 
-  const CustomBuilder({
-    super.key,
-    required this.fetchArticles,
-  });
+  const CustomBuilder({super.key, required this.fetchArticles});
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +35,8 @@ class CustomBuilder extends StatelessWidget {
           itemCount: articles.length,
           itemBuilder: (context, index) {
             final article = articles[index];
+            final imageUrl = _pickImageUrl(article);
+
             return Card(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
@@ -42,6 +44,7 @@ class CustomBuilder extends StatelessWidget {
               elevation: 3,
               margin: const EdgeInsets.symmetric(vertical: 8),
               child: ListTile(
+                leading: ThumbnailWidget(url: imageUrl),
                 title: Text(
                   article.title ?? 'No Title',
                   overflow: TextOverflow.ellipsis,
@@ -54,7 +57,7 @@ class CustomBuilder extends StatelessWidget {
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (article.abstract != null)
+                    if ((article.abstract ?? '').isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
                         child: Text(
@@ -64,7 +67,7 @@ class CustomBuilder extends StatelessWidget {
                           style: const TextStyle(fontSize: 14),
                         ),
                       ),
-                    if (article.byline != null)
+                    if ((article.byline ?? '').isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
                         child: Text(
@@ -98,4 +101,18 @@ class CustomBuilder extends StatelessWidget {
       },
     );
   }
+}
+
+String? _pickImageUrl(ArticleModel a) {
+  if ((a.media ?? []).isEmpty) return null;
+  try {
+    final MediaModel firstMedia = a.media!.first;
+    final metaList = firstMedia.mediaMetadata as List<MediaMetadataModel>?;
+    if (metaList != null && metaList.isNotEmpty) {
+      final last = metaList.last;
+      final url = last.url;
+      if (url.isNotEmpty) return url;
+    }
+  } catch (_) {}
+  return null;
 }
