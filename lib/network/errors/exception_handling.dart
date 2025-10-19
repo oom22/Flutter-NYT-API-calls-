@@ -15,6 +15,7 @@ class ExceptionHandling {
       final fault = _extractFaultMessage(e.response?.data);
       if (fault.isNotEmpty) return fault;
       if (status == 401 || status == 403) return 'Unauthorized.';
+      if (status == 429) return 'too many requests';
       if (status == 404) return 'Not found.';
       if (status != null && status >= 500)
         return 'Server error. Please try later.';

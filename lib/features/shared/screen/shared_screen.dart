@@ -15,38 +15,65 @@ class MostSharedScreen extends StatefulWidget {
 
 class _MostSharedScreenState extends State<MostSharedScreen> {
   final api = GetIt.instance<ResultArtical>();
+
   int selectedPeriod = 1;
-  late Future<List<ArticleModel>> futureArticles;
+  // كاشنق لكل مدة
+  final Map<int, List<ArticleModel>> _cache = {};
+  Future<void>? _prefetchFuture;
+
   @override
   void initState() {
     super.initState();
-    futureArticles = fetchArticles();
+    _prefetchFuture = _prefetchAll(); // ننشئها مع بداية الصفحة
   }
 
-  Future<List<ArticleModel>> fetchArticles() async {
+  // يحملها جميعها
+  Future<void> _prefetchAll() async {
+    await Future.wait([_loadPeriod(1), _loadPeriod(7), _loadPeriod(30)]);
+    if (mounted) setState(() {}); // سيت ستيت اذا الامور تمام
+  }
+
+  Future<void> _loadPeriod(int period) async {
+    // اذا كان فيه بيانات يخرج
+    if (_cache.containsKey(period)) return;
     try {
-      final res = await GetIt.I<ResultArtical>().getAllSharedArticle(
-        period: selectedPeriod,
-      );
-      return res.results;
+      final res = await api.getAllSharedArticle(period: period);
+      // يخزن البيانات في الكاش
+      _cache[period] = res.results;
     } catch (e) {
       if (mounted) {
-        final errorMessage = e is DioException
+        final msg = e is DioException
             ? ExceptionHandling.safeError(e)
             : e.toString();
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(errorMessage)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error loading $period day(s): $msg')),
+        );
       }
-
-      return <ArticleModel>[];
+      _cache[period] = <ArticleModel>[]; // يحط لست فاضية اذا واجه مشاكل
     }
+  }
+
+  // هنا يتم العرض من الكاش
+  Future<List<ArticleModel>> fetchArticles() async {
+    // يتأكد اذا صار الكاش او لا واذا لا يناديه
+    _prefetchFuture ??= _prefetchAll();
+
+    // نتأكد انه فيه كاش للفترة اللي اخترناها
+    if (_cache.containsKey(selectedPeriod)) {
+      return Future.value(_cache[selectedPeriod]);
+    }
+
+    // اذا باقي مافي كاش يسويه
+    try {
+      await _prefetchFuture;
+    } catch (_) {}
+    // اذا كانت مو موجودة يرجع فاضي
+    return _cache[selectedPeriod] ?? <ArticleModel>[];
   }
 
   void changePeriod(int period) {
     setState(() {
-      selectedPeriod = period;
-      futureArticles = fetchArticles();
+      selectedPeriod = period; // فقط تغيير الفترة، بدون نداء شبكة جديد
     });
   }
 
@@ -57,7 +84,7 @@ class _MostSharedScreenState extends State<MostSharedScreen> {
         backgroundColor: const Color(0xFF01565D),
         centerTitle: true,
         title: const Text(
-          'Most Viewed Articles',
+          'Most Shared Articles',
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         actions: [
