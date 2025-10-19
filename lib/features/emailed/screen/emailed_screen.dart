@@ -35,13 +35,12 @@ class _MostEmailedScreen extends State<MostEmailedScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final api = GetIt.instance<ResultArtical>();
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF01565D),
+        backgroundColor: const Color(0xFF01565D),
         centerTitle: true,
         title: const Text(
-          'Most Shared By Emaild ',
+          'Most Viewed Articles',
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         actions: [
@@ -56,12 +55,7 @@ class _MostEmailedScreen extends State<MostEmailedScreen> {
           ),
         ],
       ),
-      body: CustomBuilder(
-        fetchArticles: () async {
-          final res = await api.getAllMailedArtical(period: 1);
-          return res.results;
-        },
-      ),
+      body: CustomBuilder(fetchArticles: fetchArticles),
     );
   }
 }

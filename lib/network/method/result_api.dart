@@ -45,7 +45,7 @@ class ResultArtical {
       final response = await _constentApi.dio.get(
         url,
         queryParameters: {"api-key": "WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9"},
-        options: Options(headers: {"Accept": "application/json"}),
+        // options: Options(headers: {"Accept": "application/json"}),
       );
       return ResultModelMapper.fromMap(response.data);
     } on DioException catch (e) {
@@ -83,10 +83,10 @@ class ResultArtical {
         options: Options(headers: {"Accept": "application/json"}),
       );
       return ResultModelMapper.fromMap(response.data);
-    } on DioException catch (error) {
-      throw FormatException(error.response?.data["fault"]);
-    } catch (error) {
-      throw FormatException("Error:$error");
+    } on DioException catch (e) {
+      throw Exception(_safeError(e));
+    } catch (_) {
+      throw Exception('Failed to parse response.');
     }
   }
 }

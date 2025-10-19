@@ -22,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<List<ArticleModel>> fetchArticles() async {
-    final res = await api.getAllMailedArtical(period: selectedPeriod);
+    final res = await api.getAllViewdArticle(period: selectedPeriod);
     return res.results;
   }
 
@@ -35,7 +35,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final api = GetIt.instance<ResultArtical>();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF01565D),
@@ -56,12 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: CustomBuilder(
-        fetchArticles: () async {
-          final res = await api.getAllMailedArtical(period: 1);
-          return res.results;
-        },
-      ),
+      body: CustomBuilder(fetchArticles: fetchArticles),
     );
   }
 }
