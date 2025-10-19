@@ -24,7 +24,7 @@ class _MostSharedScreenState extends State<MostSharedScreen> {
   }
 
   Future<List<ArticleModel>> fetchArticles() async {
-    final res = await api.getAllSharedArticle(period: selectedPeriod);
+    final res = await GetIt.I<ResultArtical>().getAllSharedArticle(period: selectedPeriod);
     return res.results;
   }
 

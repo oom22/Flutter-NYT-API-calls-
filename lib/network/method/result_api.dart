@@ -45,8 +45,10 @@ class ResultArtical {
       final response = await _constentApi.dio.get(
         url,
         queryParameters: {"api-key": "WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9"},
+
         // options: Options(headers: {"Accept": "application/json"}),
       );
+
       return ResultModelMapper.fromMap(response.data);
     } on DioException catch (e) {
       throw Exception(_safeError(e));
@@ -62,7 +64,7 @@ class ResultArtical {
       final response = await _constentApi.dio.get(
         url,
         queryParameters: {"api-key": "WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9"},
-        options: Options(headers: {"Accept": "application/json"}),
+        // options: Options(headers: {"Accept": "application/json"}),
       );
       return ResultModelMapper.fromMap(response.data);
     } on DioException catch (e) {
@@ -80,7 +82,7 @@ class ResultArtical {
       final response = await _constentApi.dio.get(
         url,
         queryParameters: {"api-key": "WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9"},
-        options: Options(headers: {"Accept": "application/json"}),
+        // options: Options(headers: {"Accept": "application/json"}),
       );
       return ResultModelMapper.fromMap(response.data);
     } on DioException catch (e) {

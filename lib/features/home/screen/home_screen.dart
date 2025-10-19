@@ -3,14 +3,12 @@ import 'package:get_it/get_it.dart';
 import 'package:news_project/commn/widgets/custom_listtiel_widgets.dart';
 import 'package:news_project/network/method/result_api.dart';
 import '../../../network/models/article/article_model.dart';
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
-
 class _HomeScreenState extends State<HomeScreen> {
   final api = GetIt.instance<ResultArtical>();
   int selectedPeriod = 1;
@@ -20,9 +18,8 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     futureArticles = fetchArticles();
   }
-
   Future<List<ArticleModel>> fetchArticles() async {
-    final res = await api.getAllViewdArticle(period: selectedPeriod);
+    final res = await GetIt.I<ResultArtical>().getAllViewdArticle(period: selectedPeriod);
     return res.results;
   }
 
@@ -45,7 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           PopupMenuButton<int>(
-            icon: const Icon(Icons.more_vert, color: Colors.white),
+            icon: const Icon(Icons.more_vert,color: Colors.white,),
             onSelected: changePeriod,
             itemBuilder: (context) => const [
               PopupMenuItem(value: 1, child: Text('1 day')),
@@ -55,7 +52,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: CustomBuilder(fetchArticles: fetchArticles),
+      body: CustomBuilder(
+        fetchArticles: fetchArticles,
+      ),
     );
   }
 }
