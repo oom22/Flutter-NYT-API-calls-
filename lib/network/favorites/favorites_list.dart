@@ -1,4 +1,3 @@
-// lib/network/favorites/favorites_repo.dart
 import 'package:flutter/foundation.dart';
 import 'package:get_storage/get_storage.dart';
 import '../models/article/article_model.dart';
@@ -9,7 +8,6 @@ class FavoritesRepo {
   final GetStorage _box;
   static const _key = 'favorites_v1';
 
-  // Live list you can listen to (for rebuilds)
   final ValueNotifier<List<ArticleModel>> favorites = ValueNotifier([]);
 
   Future<void> init() async {
@@ -51,8 +49,6 @@ class FavoritesRepo {
     try {
       final serialized = list.map((a) => a.toJson()).toList();
       _box.write(_key, serialized);
-    } catch (_) {
-      // swallow persist errors to avoid UI crashes
-    }
+    } catch (_) {}
   }
 }
