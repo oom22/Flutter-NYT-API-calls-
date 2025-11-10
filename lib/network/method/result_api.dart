@@ -12,7 +12,7 @@ class ResultArtical {
     try {
       final response = await _constentApi.dio.get(
         url,
-        queryParameters: {"api-key": "WbbAZ30tRQWcquAIwQL7eKFuwh0D2wK9"},
+        queryParameters: {"api-key": ""},
       );
 
       return ResultModelMapper.fromMap(response.data);
